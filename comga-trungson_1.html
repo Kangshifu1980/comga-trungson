@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cơm Gà Trung Sơn — Thực Đơn</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #9b1c1c;
+    --red-dark: #7b1515;
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --cream: #fdf8f0;
+    --warm: #f5ede0;
+    --text: #2a1a0a;
+    --grey: #7a6a5a;
+    --border: #e8d8c0;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 300;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--red-dark);
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+      radial-gradient(circle at 80% 50%, rgba(201,168,76,0.1) 0%, transparent 60%);
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.05) 40px,
+      rgba(201,168,76,0.05) 41px
+    );
+  }
+
+  .hero-border {
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    padding: 40px 32px;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .hero-border::before, .hero-border::after {
+    content: '◆';
+    color: var(--gold);
+    position: absolute;
+    font-size: 12px;
+    top: -8px;
+    background: var(--red-dark);
+    padding: 0 8px;
+  }
+  .hero-border::before { left: 20px; }
+  .hero-border::after { right: 20px; }
+
+  .restaurant-name-vn {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .restaurant-name-cn {
+    font-size: 20px;
+    color: rgba(240,208,128,0.7);
+    margin-bottom: 20px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: var(--gold);
+    font-size: 14px;
+  }
+  .hero-divider::before, .hero-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .hero-info {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .hero-info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+  }
+  .hero-info-item span:first-child { color: var(--gold); font-size: 18px; }
+
+  /* NAV */
+  nav {
+    background: var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  .nav-inner {
+    display: flex;
+    white-space: nowrap;
+    padding: 0 16px;
+    min-width: max-content;
+    margin: 0 auto;
+  }
+
+  .nav-item {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .nav-item:hover {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 40px 16px 80px; }
+
+  /* SECTION */
+  .menu-section { margin-bottom: 48px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--red);
+  }
+
+  .section-icon { font-size: 28px; }
+
+  .section-titles { flex: 1; }
+
+  .section-vn {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .section-cn-en {
+    font-size: 13px;
+    color: var(--grey);
+    margin-top: 2px;
+  }
+  .section-cn-en .cn { color: var(--red); opacity: 0.6; }
+  .section-cn-en .en { color: var(--grey); }
+
+  /* ITEMS */
+  .menu-items { display: flex; flex-direction: column; gap: 2px; }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: background 0.2s;
+    gap: 16px;
+  }
+  .menu-item:hover { background: var(--warm); }
+
+  .item-names { flex: 1; }
+
+  .item-vn {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .item-cn {
+    font-size: 12px;
+    color: var(--red);
+    opacity: 0.7;
+    margin-bottom: 2px;
+  }
+
+  .item-en {
+    font-size: 12px;
+    color: var(--grey);
+    font-style: italic;
+  }
+
+  .item-price {
+    font-weight: 600;
+    color: var(--red);
+    font-size: 15px;
+    white-space: nowrap;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .item-price-small {
+    font-size: 11px;
+    color: var(--grey);
+    font-weight: 400;
+  }
+
+  /* PRICE COLS for items with small/large */
+  .price-cols {
+    display: flex;
+    gap: 12px;
+    text-align: center;
+  }
+  .price-col { display: flex; flex-direction: column; align-items: center; }
+  .price-col-label { font-size: 10px; color: var(--grey); margin-bottom: 2px; }
+
+  /* GRID for wide screens */
+  @media (min-width: 600px) {
+    .menu-items.two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+  }
+
+  /* INFO SECTION */
+  .info-section {
+    background: var(--red-dark);
+    border-radius: 12px;
+    padding: 40px 32px;
+    color: white;
+    text-align: center;
+    margin-top: 60px;
+  }
+
+  .info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .info-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    padding: 24px 16px;
+  }
+
+  .info-card-icon { font-size: 32px; margin-bottom: 12px; }
+  .info-card-title { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .info-card-content { font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.6; }
+
+  .map-link {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--gold);
+    color: var(--red-dark);
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.3s;
+  }
+  .map-link:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--grey);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  footer .name { color: var(--red); font-weight: 500; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-border { animation: fadeUp 0.6s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-border">
+    <div class="restaurant-name-vn">Cơm Gà Trung Sơn</div>
+    <div class="restaurant-name-cn">中山海南雞飯</div>
+    <div class="hero-divider">✦ Thực Đơn · 菜单 · Menu ✦</div>
+    <div class="hero-info">
+      <div class="hero-info-item"><span>🕐</span><span>10:00 – 22:00</span></div>
+      <div class="hero-info-item"><span>📍</span><span>Bình Hưng, Hồ Chí Minh</span></div>
+      <div class="hero-info-item"><span>📞</span><span>0938 335 519</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-item" href="#com-ga">🍗 Cơm Gà</a>
+    <a class="nav-item" href="#com-chien">🍳 Cơm Chiên</a>
+    <a class="nav-item" href="#hu-tieu">🍜 Hủ Tiếu</a>
+    <a class="nav-item" href="#mi">🍝 Mì</a>
+    <a class="nav-item" href="#bun-mien">🍲 Bún & Miến</a>
+    <a class="nav-item" href="#sup">🥣 Súp</a>
+    <a class="nav-item" href="#bo">🥩 Bò</a>
+    <a class="nav-item" href="#suon">🍖 Sườn</a>
+    <a class="nav-item" href="#tom">🦐 Tôm</a>
+    <a class="nav-item" href="#muc">🦑 Mực</a>
+    <a class="nav-item" href="#ech">🐸 Ếch</a>
+    <a class="nav-item" href="#cat-heo">🐷 Cạt Heo</a>
+    <a class="nav-item" href="#rau">🥬 Rau Xào</a>
+    <a class="nav-item" href="#trung">🥚 Trứng</a>
+    <a class="nav-item" href="#ga">🐔 Gà</a>
+    <a class="nav-item" href="#canh">🍵 Canh</a>
+    <a class="nav-item" href="#chay">🌱 Chay</a>
+    <a class="nav-item" href="#nuoc">🥤 Thức Uống</a>
+    <a class="nav-item" href="#info">📍 Địa Chỉ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- CƠM GÀ HẢI NAM -->
+  <div class="menu-section" id="com-ga">
+    <div class="section-header">
+      <div class="section-icon">🍗</div>
+      <div class="section-titles">
+        <div class="section-vn">Cơm Gà Hải Nam</div>
+        <div class="section-cn-en">
+          <span class="cn">海南雞飯</span> · <span class="en">Hainanese Chicken Rice</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Gà Hải Nam</div>
+          <div class="item-cn">海南雞飯</div>
+          <div class="item-en">Hainanese Chicken Rice</div>
+        </div>
+        <div class="item-price">58.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Đùi Gà Hải Nam</div>
+          <div class="item-cn">海南雞腿飯</div>
+          <div class="item-en">Hainanese Chicken Leg Rice</div>
+        </div>
+        <div class="item-price">65.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Xá Xíu</div>
+          <div class="item-cn">蜜汁叉燒飯</div>
+          <div class="item-en">BBQ Pork Rice</div>
+        </div>
+        <div class="item-price">58.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Phá Lấu</div>
+          <div class="item-cn">滷味飯</div>
+          <div class="item-en">Braised Offal Rice</div>
+        </div>
+        <div class="item-price">58.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Heo Quay</div>
+          <div class="item-cn">花皮燒肉飯</div>
+          <div class="item-en">Roast Pork Rice</div>
+        </div>
+        <div class="item-price">58.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Vịt Quay</div>
+          <div class="item-cn">脆皮燒鴨飯</div>
+          <div class="item-en">Roast Duck Rice</div>
+        </div>
+        <div class="item-price">60.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Đùi Vịt Quay</div>
+          <div class="item-cn">脆皮燒鴨腿飯</div>
+          <div class="item-en">Roast Duck Leg Rice</div>
+        </div>
+        <div class="item-price">68.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Gà + Xá Xíu</div>
+          <div class="item-cn">叉燒油雞飯</div>
+          <div class="item-en">Chicken + BBQ Pork Rice</div>
+        </div>
+        <div class="item-price">68.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Gà + Phá Lấu</div>
+          <div class="item-cn">油味油雞飯</div>
+          <div class="item-en">Chicken + Braised Offal Rice</div>
+        </div>
+        <div class="item-price">68.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Gà + Heo Quay</div>
+          <div class="item-cn">燒肉油雞飯</div>
+          <div class="item-en">Chicken + Roast Pork Rice</div>
+        </div>
+        <div class="item-price">68.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Gà + Vịt Quay</div>
+          <div class="item-cn">燒鴨油雞飯</div>
+          <div class="item-en">Chicken + Roast Duck Rice</div>
+        </div>
+        <div class="item-price">75.000₫</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-names">
+          <div class="item-vn">Cơm Thập Cẩm</div>
+          <div class="item-cn">什錦海南雞飯</div>
+          <div class="item-en">Mixed Combo Rice</div>
+        </div>
+        <div class="item-price">115.000₫</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CƠM CHIÊN -->
+  <div class="menu-section" id="com-chien">
+    <div class="section-header">
+      <div class="section-icon">🍳</div>
+      <div class="section-titles">
+        <div class="section-vn">Cơm Chiên</div>
+        <div class="section-cn-en">
+          <span class="cn">炒飯</span> · <span class="en">Fried Rice</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Đùi Gà Xối Mỡ</div><div class="item-cn">油淋雞腿炒飯</div><div class="item-en">Crispy Chicken Leg Fried Rice</div></div><div class="item-price">52.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Cánh Gà Xối Mỡ</div><div class="item-cn">油淋雞翅炒飯</div><div class="item-en">Crispy Chicken Wing Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Đùi Gà Mắm Tỏi</div><div class="item-cn">魚露蒜炸雞腿飯</div><div class="item-en">Fish Sauce Garlic Chicken Leg Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Cánh Gà Nước Mắm</div><div class="item-cn">魚露炸雞翅飯</div><div class="item-en">Fish Sauce Chicken Wing Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Dương Châu</div><div class="item-cn">揚州炒飯</div><div class="item-en">Yangzhou Fried Rice</div></div><div class="item-price">52.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Xào Thập Cẩm</div><div class="item-cn">什錦炒飯</div><div class="item-en">Mixed Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Sườn Sốt Chua Ngọt</div><div class="item-cn">酸甜排骨炒飯</div><div class="item-en">Sweet & Sour Pork Rib Fried Rice</div></div><div class="item-price">58.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Sườn Chiên Xù</div><div class="item-cn">脆炸排骨炒飯</div><div class="item-en">Crispy Pork Rib Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Xao Cắt</div><div class="item-cn">炒飯</div><div class="item-en">Stir-Fried Rice</div></div><div class="item-price">58.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Bò Xào Saté</div><div class="item-cn">沙嗲炒牛肉飯</div><div class="item-en">Satay Beef Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Bò Xào Hành Tây</div><div class="item-cn">洋蔥炒牛肉飯</div><div class="item-en">Onion Beef Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Bò Xào Giá Hẹ</div><div class="item-cn">銀芽韭菜炒牛肉飯</div><div class="item-en">Beansprout & Chive Beef Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Bò Lúc Lắc</div><div class="item-cn">牛肉粒炒飯</div><div class="item-en">Shaking Beef Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Cần Bò Cải Chua</div><div class="item-cn">中芹炒牛肉飯</div><div class="item-en">Celery & Pickled Cabbage Beef Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Cà Mằn</div><div class="item-cn">咸魚炒飯</div><div class="item-en">Salted Fish Fried Rice</div></div><div class="item-price">58.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Mà Lai</div><div class="item-cn">馬來炒飯</div><div class="item-en">Malaysian Fried Rice</div></div><div class="item-price">60.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Mực Xào Saté</div><div class="item-cn">沙嗲炒鮮魷飯</div><div class="item-en">Satay Squid Fried Rice</div></div><div class="item-price">60.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Mực Xào Chua Ngọt</div><div class="item-cn">酸甜炒鮮魷飯</div><div class="item-en">Sweet & Sour Squid Fried Rice</div></div><div class="item-price">60.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Xào Tôm</div><div class="item-cn">炒蝦飯</div><div class="item-en">Shrimp Fried Rice</div></div><div class="item-price">65.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Xào Hải Sản</div><div class="item-cn">海鮮炒飯</div><div class="item-en">Seafood Fried Rice</div></div><div class="item-price">65.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Thịt Cua</div><div class="item-cn">蟹肉炒飯</div><div class="item-en">Crab Meat Fried Rice</div></div><div class="item-price">70.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Ếch Xào Nước Mắm</div><div class="item-cn">魚露炒田雞飯</div><div class="item-en">Fish Sauce Frog Fried Rice</div></div><div class="item-price">60.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Ếch Xào Saté</div><div class="item-cn">沙嗲炒田雞飯</div><div class="item-en">Satay Frog Fried Rice</div></div><div class="item-price">60.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- HỦ TIẾU -->
+  <div class="menu-section" id="hu-tieu">
+    <div class="section-header">
+      <div class="section-icon">🍜</div>
+      <div class="section-titles">
+        <div class="section-vn">Hủ Tiếu</div>
+        <div class="section-cn-en"><span class="cn">河粉</span> · <span class="en">Rice Noodles</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Hủ Tiếu Xào Bò</div><div class="item-cn">炒牛河</div><div class="item-en">Stir-Fried Beef Rice Noodles</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Hủ Tiếu Xào Thập Cẩm</div><div class="item-cn">什錦炒河粉</div><div class="item-en">Mixed Stir-Fried Rice Noodles</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Hủ Tiếu Xào Hải Sản</div><div class="item-cn">海鮮炒河粉</div><div class="item-en">Seafood Stir-Fried Rice Noodles</div></div><div class="item-price">65.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Hủ Tiếu Áp Chảo Xào Giá Hẹ</div><div class="item-cn">銀芽韭菜炒河粉</div><div class="item-en">Pan-Fried Noodles w/ Beansprout & Chive</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Hủ Tiếu Áp Chảo Xào Bò</div><div class="item-cn">乾炒牛河</div><div class="item-en">Pan-Fried Beef Rice Noodles</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Hủ Tiếu Áp Chảo Xào Thập Cẩm</div><div class="item-cn">什錦乾炒河粉</div><div class="item-en">Pan-Fried Mixed Rice Noodles</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Hủ Tiếu Áp Chảo Xào Hải Sản</div><div class="item-cn">海鮮乾炒河粉</div><div class="item-en">Pan-Fried Seafood Rice Noodles</div></div><div class="item-price">65.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- MÌ -->
+  <div class="menu-section" id="mi">
+    <div class="section-header">
+      <div class="section-icon">🍝</div>
+      <div class="section-titles">
+        <div class="section-vn">Mì Giòn / Mì Mềm / Nui</div>
+        <div class="section-cn-en"><span class="cn">脆麵 / 軟麵 / 通心粉</span> · <span class="en">Crispy / Soft Noodles / Macaroni</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Giòn Xào Bò</div><div class="item-cn">脆炸牛肉麵</div><div class="item-en">Crispy Noodles w/ Beef</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Giòn Xào Thập Cẩm</div><div class="item-cn">什錦脆炸麵</div><div class="item-en">Crispy Noodles w/ Mixed</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Giòn Xào Hải Sản</div><div class="item-cn">海鮮脆炸麵</div><div class="item-en">Crispy Noodles w/ Seafood</div></div><div class="item-price">65.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Mềm Xào Thập Cẩm</div><div class="item-cn">什錦炒乾麵</div><div class="item-en">Soft Noodles w/ Mixed</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Mềm Xào Bò</div><div class="item-cn">炒牛肉乾麵</div><div class="item-en">Soft Noodles w/ Beef</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Mềm Xào Hải Sản</div><div class="item-cn">海鮮炒乾麵</div><div class="item-en">Soft Noodles w/ Seafood</div></div><div class="item-price">65.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Mềm Xào Giá Hẹ</div><div class="item-cn">銀芽韭菜炒乾麵</div><div class="item-en">Soft Noodles w/ Beansprout & Chive</div></div><div class="item-price">40.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Mềm Xào Xà Xíu</div><div class="item-cn">叉燒炒乾麵</div><div class="item-en">Soft Noodles w/ BBQ Pork</div></div><div class="item-price">58.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Nui Xào Thập Cẩm</div><div class="item-cn">什錦炒通心粉</div><div class="item-en">Macaroni w/ Mixed</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Nui Xào Bò</div><div class="item-cn">炒牛肉通心粉</div><div class="item-en">Macaroni w/ Beef</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Nui Xào Bò Lúc Lắc</div><div class="item-cn">牛肉粒炒通心粉</div><div class="item-en">Macaroni w/ Shaking Beef</div></div><div class="item-price">58.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Nui Xào Hải Sản</div><div class="item-cn">海鮮炒通心粉</div><div class="item-en">Macaroni w/ Seafood</div></div><div class="item-price">65.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Nui Xào Cắt</div><div class="item-cn">炒通心粉</div><div class="item-en">Stir-Fried Macaroni</div></div><div class="item-price">55.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- BÚN & MIẾN -->
+  <div class="menu-section" id="bun-mien">
+    <div class="section-header">
+      <div class="section-icon">🍲</div>
+      <div class="section-titles">
+        <div class="section-vn">Bún Gạo / Miến</div>
+        <div class="section-cn-en"><span class="cn">米粉 / 粉絲</span> · <span class="en">Rice Vermicelli / Glass Noodles</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bún Gạo Xào Thập Cẩm</div><div class="item-cn">什錦炒米粉</div><div class="item-en">Mixed Stir-Fried Rice Vermicelli</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bún Gạo Xào Bò</div><div class="item-cn">牛肉炒米粉</div><div class="item-en">Beef Stir-Fried Rice Vermicelli</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bún Gạo Xào Hải Sản</div><div class="item-cn">海鮮炒米粉</div><div class="item-en">Seafood Rice Vermicelli</div></div><div class="item-price">65.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Miến Xào Bò</div><div class="item-cn">牛肉炒粉絲</div><div class="item-en">Beef Glass Noodles</div></div><div class="item-price">60.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Miến Xào Thịt Cua</div><div class="item-cn">蟹肉炒粉絲</div><div class="item-en">Crab Meat Glass Noodles</div></div><div class="item-price">70.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Miến Xào Hải Sản</div><div class="item-cn">海鮮炒粉絲</div><div class="item-en">Seafood Glass Noodles</div></div><div class="item-price">75.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- SÚP -->
+  <div class="menu-section" id="sup">
+    <div class="section-header">
+      <div class="section-icon">🥣</div>
+      <div class="section-titles">
+        <div class="section-vn">Súp</div>
+        <div class="section-cn-en"><span class="cn">羹</span> · <span class="en">Soup</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Súp Hải Sản</div><div class="item-cn">海鮮羹</div><div class="item-en">Seafood Thick Soup</div></div><div class="item-price">40.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Sún Cua Bong Bóng Cá</div><div class="item-cn">蟹肉魚泡羹</div><div class="item-en">Crab & Fish Maw Soup</div></div><div class="item-price">40.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Chả Giò Tiểu Châu</div><div class="item-cn">潮州春卷</div><div class="item-en">Chaozhou Spring Rolls</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Khoai Tây Chiên</div><div class="item-cn">炸薯條</div><div class="item-en">French Fries</div></div><div class="item-price">40.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- BÒ -->
+  <div class="menu-section" id="bo">
+    <div class="section-header">
+      <div class="section-icon">🥩</div>
+      <div class="section-titles">
+        <div class="section-vn">Bò</div>
+        <div class="section-cn-en"><span class="cn">牛肉</span> · <span class="en">Beef</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bò Xào Saté</div><div class="item-cn">沙嗲炒牛肉</div><div class="item-en">Satay Stir-Fried Beef</div></div><div class="item-price">90.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bò Xào Hành Tây</div><div class="item-cn">洋蔥炒牛肉</div><div class="item-en">Onion Stir-Fried Beef</div></div><div class="item-price">90.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bò Xào Cải Chua</div><div class="item-cn">酸菜炒牛肉</div><div class="item-en">Pickled Cabbage Stir-Fried Beef</div></div><div class="item-price">90.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bò Xào Khổ Qua</div><div class="item-cn">苦瓜炒牛肉</div><div class="item-en">Bitter Melon Stir-Fried Beef</div></div><div class="item-price">90.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bò Xào Giá Hẹ</div><div class="item-cn">銀芽韭菜炒牛肉</div><div class="item-en">Beansprout & Chive Beef</div></div><div class="item-price">90.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bò Xào Bông Cải</div><div class="item-cn">椰菜花炒牛肉</div><div class="item-en">Cauliflower Stir-Fried Beef</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bò Xào Cải Bó Xôi</div><div class="item-cn">菠菜炒牛肉</div><div class="item-en">Spinach Stir-Fried Beef</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bò Lúc Lắc Khoai Tây</div><div class="item-cn">牛肉粒和炸薯條</div><div class="item-en">Shaking Beef with French Fries</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Gân Bò Xào Saté</div><div class="item-cn">牛筋炒沙嗲</div><div class="item-en">Satay Beef Tendon</div></div><div class="item-price">95.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- SƯỜN -->
+  <div class="menu-section" id="suon">
+    <div class="section-header">
+      <div class="section-icon">🍖</div>
+      <div class="section-titles">
+        <div class="section-vn">Sườn</div>
+        <div class="section-cn-en"><span class="cn">排骨</span> · <span class="en">Pork Ribs</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Sườn Non Rang Muối</div><div class="item-cn">椒鹽排骨</div><div class="item-en">Salt & Pepper Pork Ribs</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Sườn Sốt Chua Ngọt</div><div class="item-cn">酸甜排骨</div><div class="item-en">Sweet & Sour Pork Ribs</div></div><div class="item-price">95.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- TÔM -->
+  <div class="menu-section" id="tom">
+    <div class="section-header">
+      <div class="section-icon">🦐</div>
+      <div class="section-titles">
+        <div class="section-vn">Tôm</div>
+        <div class="section-cn-en"><span class="cn">鮮蝦</span> · <span class="en">Shrimp / Prawns</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Tôm Lăn Bột</div><div class="item-cn">吉利蝦</div><div class="item-en">Breaded Shrimp</div></div><div class="item-price">100.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Tôm Xào Saté</div><div class="item-cn">沙嗲炒鮮蝦</div><div class="item-en">Satay Stir-Fried Shrimp</div></div><div class="item-price">100.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Tôm Rang Muối</div><div class="item-cn">椒鹽鮮蝦</div><div class="item-en">Salt & Pepper Shrimp</div></div><div class="item-price">110.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- MỰC -->
+  <div class="menu-section" id="muc">
+    <div class="section-header">
+      <div class="section-icon">🦑</div>
+      <div class="section-titles">
+        <div class="section-vn">Mực</div>
+        <div class="section-cn-en"><span class="cn">鮮魷</span> · <span class="en">Squid</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mực Chiên Giòn</div><div class="item-cn">脆炸鮮魷</div><div class="item-en">Crispy Fried Squid</div></div><div class="item-price">100.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mực Xào Saté</div><div class="item-cn">沙嗲炒鮮魷</div><div class="item-en">Satay Stir-Fried Squid</div></div><div class="item-price">100.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mực Xào Hành Cần</div><div class="item-cn">水芹炒鮮魷</div><div class="item-en">Celery Stir-Fried Squid</div></div><div class="item-price">100.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mực Xào Dưa Leo</div><div class="item-cn">黃瓜炒鮮魷</div><div class="item-en">Cucumber Stir-Fried Squid</div></div><div class="item-price">100.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mực Xào Chua Ngọt</div><div class="item-cn">酸甜炒鮮魷</div><div class="item-en">Sweet & Sour Squid</div></div><div class="item-price">100.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mực Rang Muối</div><div class="item-cn">椒鹽鮮魷</div><div class="item-en">Salt & Pepper Squid</div></div><div class="item-price">110.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- ẾCH -->
+  <div class="menu-section" id="ech">
+    <div class="section-header">
+      <div class="section-icon">🐸</div>
+      <div class="section-titles">
+        <div class="section-vn">Ếch</div>
+        <div class="section-cn-en"><span class="cn">田雞</span> · <span class="en">Frog</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Ếch Chiên Giòn</div><div class="item-cn">脆炸田雞</div><div class="item-en">Crispy Fried Frog</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Ếch Xào Saté</div><div class="item-cn">沙嗲炒田雞</div><div class="item-en">Satay Stir-Fried Frog</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Ếch Xào Mướp</div><div class="item-cn">絲瓜炒田雞</div><div class="item-en">Luffa Stir-Fried Frog</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Ếch Chiên Nước Mắm</div><div class="item-cn">魚露炸田雞</div><div class="item-en">Fish Sauce Fried Frog</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Ếch Rang Muối</div><div class="item-cn">椒鹽田雞</div><div class="item-en">Salt & Pepper Frog</div></div><div class="item-price">105.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- CẠT HEO -->
+  <div class="menu-section" id="cat-heo">
+    <div class="section-header">
+      <div class="section-icon">🐷</div>
+      <div class="section-titles">
+        <div class="section-vn">Cạt Heo</div>
+        <div class="section-cn-en"><span class="cn">豬腰</span> · <span class="en">Pork Kidney</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cạt Heo Xào Saté</div><div class="item-cn">沙嗲炒豬腰</div><div class="item-en">Satay Stir-Fried Pork Kidney</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cạt Heo Xào Hành Rừng</div><div class="item-cn">薑蔥炒豬腰</div><div class="item-en">Wild Onion Stir-Fried Pork Kidney</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cạt Heo Xào Bông Cải</div><div class="item-cn">椰菜花炒豬腰</div><div class="item-en">Cauliflower Stir-Fried Pork Kidney</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cạt Heo Cháy Tỏi</div><div class="item-cn">椰菜花炒豬腰</div><div class="item-en">Garlic Pork Kidney</div></div><div class="item-price">95.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- RAU XÀO -->
+  <div class="menu-section" id="rau">
+    <div class="section-header">
+      <div class="section-icon">🥬</div>
+      <div class="section-titles">
+        <div class="section-vn">Rau Xào</div>
+        <div class="section-cn-en"><span class="cn">炒菜</span> · <span class="en">Stir-Fried Vegetables</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Xà Lách Dấu Giấm</div><div class="item-cn">油醋沙拉</div><div class="item-en">Vinaigrette Salad</div></div><div class="item-price">45.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Rau Muống Xào Tỏi</div><div class="item-cn">蒜頭炒空心菜</div><div class="item-en">Garlic Morning Glory</div></div><div class="item-price">45.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Rau Muống Xào Chao</div><div class="item-cn">豆漿乳炒通心菜</div><div class="item-en">Fermented Tofu Morning Glory</div></div><div class="item-price">45.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cải Ngọt Xào Tỏi</div><div class="item-cn">蒜炒小松菜</div><div class="item-en">Garlic Stir-Fried Bok Choy</div></div><div class="item-price">45.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mướp Xào Tỏi</div><div class="item-cn">蒜炒絲瓜</div><div class="item-en">Garlic Stir-Fried Luffa</div></div><div class="item-price">50.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cà Tím Xào Tỏi</div><div class="item-cn">蒜頭炒茄</div><div class="item-en">Garlic Stir-Fried Eggplant</div></div><div class="item-price">50.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bông Cải Xào Tỏi</div><div class="item-cn">蒜炒椰菜花</div><div class="item-en">Garlic Stir-Fried Cauliflower</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cải Bó Xôi Xào Tỏi</div><div class="item-cn">蒜頭炒菠菜</div><div class="item-en">Garlic Spinach</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cải Ngọt Xào Thập Cẩm</div><div class="item-cn">什錦小松菜</div><div class="item-en">Mixed Stir-Fried Bok Choy</div></div><div class="item-price">95.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cải Ngọt Xào Hải Sản</div><div class="item-cn">海鮮炒小松菜</div><div class="item-en">Seafood Bok Choy</div></div><div class="item-price">110.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bông Cải Xào Hải Sản</div><div class="item-cn">海鮮炒椰菜花</div><div class="item-en">Seafood Cauliflower</div></div><div class="item-price">115.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Giá Hẹ Xào Saté</div><div class="item-cn">銀芽韭菜炒沙嗲</div><div class="item-en">Satay Beansprout & Chive</div></div><div class="item-price">45.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Giá Hẹ Xào Bò</div><div class="item-cn">銀芽韭菜炒牛肉</div><div class="item-en">Beef Beansprout & Chive</div></div><div class="item-price">100.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Giá Hẹ Xào Hải Sản</div><div class="item-cn">海鮮炒銀芽韭菜</div><div class="item-en">Seafood Beansprout & Chive</div></div><div class="item-price">110.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- TRỨNG -->
+  <div class="menu-section" id="trung">
+    <div class="section-header">
+      <div class="section-icon">🥚</div>
+      <div class="section-titles">
+        <div class="section-vn">Trứng</div>
+        <div class="section-cn-en"><span class="cn">雞蛋</span> · <span class="en">Egg Dishes</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Trứng Chiên Cà Chua Thịt Bằm</div><div class="item-cn">碎肉蕃茄炒蛋</div><div class="item-en">Tomato & Minced Pork Omelette</div></div><div class="item-price">50.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Khổ Qua Xào Trứng</div><div class="item-cn">苦瓜炒蛋</div><div class="item-en">Bitter Melon & Egg Stir-Fry</div></div><div class="item-price">50.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Trứng Chiên Tôm</div><div class="item-cn">鮮蝦炒蛋</div><div class="item-en">Shrimp Omelette</div></div><div class="item-price">70.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- GÀ -->
+  <div class="menu-section" id="ga">
+    <div class="section-header">
+      <div class="section-icon">🐔</div>
+      <div class="section-titles">
+        <div class="section-vn">Gà</div>
+        <div class="section-cn-en"><span class="cn">雞</span> · <span class="en">Chicken</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Lòng Gà Trứng Non Xào Mướp</div><div class="item-cn">絲瓜炒雞雜</div><div class="item-en">Chicken Offal & Luffa Stir-Fry</div></div><div class="item-price">80.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Lòng Gà Trứng Non Xào Giá Hẹ</div><div class="item-cn">銀芽韭菜炒雞雜</div><div class="item-en">Chicken Offal w/ Beansprout & Chive</div></div><div class="item-price">80.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cánh Gà Chiên Nước Mắm</div><div class="item-cn">魚露炸雞翅</div><div class="item-en">Fish Sauce Fried Chicken Wings</div></div><div class="item-price">90.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- CANH -->
+  <div class="menu-section" id="canh">
+    <div class="section-header">
+      <div class="section-icon">🍵</div>
+      <div class="section-titles">
+        <div class="section-vn">Canh Nấu / Canh Hầm</div>
+        <div class="section-cn-en"><span class="cn">湯 / 燉湯</span> · <span class="en">Soup / Braised Soup</span></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--grey);margin-bottom:12px;">Canh Nấu: <strong>Nhỏ 15.000₫</strong> · <strong>Lớn 35.000₫</strong></p>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Canh Rong Biển Thịt Bằm</div><div class="item-cn">碎肉紫菜湯</div><div class="item-en">Seaweed & Minced Pork Soup</div></div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Canh Cải Ngọt Thịt Bằm</div><div class="item-cn">碎肉小松菜湯</div><div class="item-en">Bok Choy & Minced Pork Soup</div></div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Canh Trứng Cà Chua Thịt Bằm</div><div class="item-cn">蕃茄花花湯</div><div class="item-en">Tomato & Egg Soup</div></div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Canh Khổ Qua Thịt Bằm</div><div class="item-cn">碎肉苦瓜湯</div><div class="item-en">Bitter Melon & Minced Pork Soup</div></div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Canh Xà Lách Xoong Thịt Bằm</div><div class="item-cn">碎肉西洋菜湯</div><div class="item-en">Watercress & Minced Pork Soup</div></div></div>
+    </div>
+    <p style="font-size:13px;color:var(--grey);margin:16px 0 12px;">Canh Hầm:</p>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Đuôi Heo Hầm Củ Sen</div><div class="item-cn">蓮藕豬尾湯</div><div class="item-en">Pork Tail & Lotus Root Soup</div></div><div class="item-price"><span class="item-price-small">Nhỏ</span> 45.000₫ · <span class="item-price-small">Lớn</span> 70.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bao Tử Hầm Chân Gà</div><div class="item-cn">豬肚雞腳湯</div><div class="item-en">Pork Stomach & Chicken Feet Soup</div></div><div class="item-price"><span class="item-price-small">Nhỏ</span> 45.000₫ · <span class="item-price-small">Lớn</span> 70.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bắp Bò Tiềm Thuốc Bắc</div><div class="item-cn">藥材燉牛展湯</div><div class="item-en">Herbal Braised Beef Shank Soup</div></div><div class="item-price"><span class="item-price-small">Nhỏ</span> 50.000₫ · <span class="item-price-small">Lớn</span> 75.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Gà Ác Tiềm Thuốc Bắc</div><div class="item-cn">藥材燉烏雞湯</div><div class="item-en">Herbal Braised Black Chicken Soup</div></div><div class="item-price"><span class="item-price-small">Nhỏ</span> 55.000₫ · <span class="item-price-small">Lớn</span> 85.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- THỨC ĂN CHAY -->
+  <div class="menu-section" id="chay">
+    <div class="section-header">
+      <div class="section-icon">🌱</div>
+      <div class="section-titles">
+        <div class="section-vn">Thức Ăn Chay</div>
+        <div class="section-cn-en"><span class="cn">羅漢齋</span> · <span class="en">Vegetarian</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Trắng Xào Chay</div><div class="item-cn">羅漢齋米飯</div><div class="item-en">Vegetarian White Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Cơm Chiên Xào Chay</div><div class="item-cn">羅漢齋炒飯</div><div class="item-en">Vegetarian Fried Rice</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Bún Gạo Xào Chay</div><div class="item-cn">羅漢齋炒米粉</div><div class="item-en">Vegetarian Rice Vermicelli</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Hủ Tiếu Xào Chay</div><div class="item-cn">羅漢齋炒河粉</div><div class="item-en">Vegetarian Rice Noodles</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Hủ Tiếu Áp Chảo Xào Chay</div><div class="item-cn">羅漢齋乾炒河粉</div><div class="item-en">Pan-Fried Vegetarian Rice Noodles</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Mềm Xào Chay</div><div class="item-cn">羅漢齋乾炒麵</div><div class="item-en">Vegetarian Soft Noodles</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Mì Giòn Xào Chay</div><div class="item-cn">羅漢齋脆炸麵</div><div class="item-en">Vegetarian Crispy Noodles</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Miến Xào Chay</div><div class="item-cn">羅漢齋炒粉絲</div><div class="item-en">Vegetarian Glass Noodles</div></div><div class="item-price">55.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Đậu Hủ Xào Thập Cẩm Chay</div><div class="item-cn">什錦羅漢齋</div><div class="item-en">Mixed Vegetarian Tofu</div></div><div class="item-price">80.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- THỨC UỐNG -->
+  <div class="menu-section" id="nuoc">
+    <div class="section-header">
+      <div class="section-icon">🥤</div>
+      <div class="section-titles">
+        <div class="section-vn">Thức Uống</div>
+        <div class="section-cn-en"><span class="cn">飲料</span> · <span class="en">Drinks</span></div>
+      </div>
+    </div>
+    <div class="menu-items two-col">
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Trà Đá</div><div class="item-cn">冰茶</div><div class="item-en">Iced Tea</div></div><div class="item-price">10.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Trà Tắc</div><div class="item-cn">金桔茶</div><div class="item-en">Kumquat Tea</div></div><div class="item-price">12.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Sữa Đậu Nành</div><div class="item-cn">豆漿</div><div class="item-en">Soy Milk</div></div><div class="item-price">12.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Nước Suối</div><div class="item-cn">礦泉水</div><div class="item-en">Mineral Water</div></div><div class="item-price">15.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Coca Cola</div><div class="item-cn">可口可樂</div><div class="item-en">Coca Cola</div></div><div class="item-price">15.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Pepsi Cola</div><div class="item-cn">百事可樂</div><div class="item-en">Pepsi Cola</div></div><div class="item-price">15.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">7UP</div><div class="item-cn">七喜</div><div class="item-en">7UP</div></div><div class="item-price">15.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Sting Dâu</div><div class="item-cn">草莓能量飲</div><div class="item-en">Strawberry Sting Energy Drink</div></div><div class="item-price">15.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Redbull</div><div class="item-cn">紅牛</div><div class="item-en">Red Bull</div></div><div class="item-price">18.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Rau Câu Dừa</div><div class="item-cn">椰子果凍</div><div class="item-en">Coconut Jelly</div></div><div class="item-price">8.000₫</div></div>
+      <div class="menu-item"><div class="item-names"><div class="item-vn">Rau Câu Bánh Flan</div><div class="item-cn">椰士布丁</div><div class="item-en">Flan Jelly</div></div><div class="item-price">8.000₫</div></div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="info-section" id="info">
+    <div class="info-title">Thông Tin · 联系信息 · Contact</div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-icon">📍</div>
+        <div class="info-card-title">Địa Chỉ · Address</div>
+        <div class="info-card-content">40-42 Đường số 9A<br>Khu dân cư Trung Sơn<br>Bình Hưng, Hồ Chí Minh</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🕐</div>
+        <div class="info-card-title">Giờ Mở Cửa · Hours</div>
+        <div class="info-card-content">Mở cửa hàng ngày<br>Open Daily<br><strong>10:00 – 22:00</strong></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📞</div>
+        <div class="info-card-title">Điện Thoại · Phone</div>
+        <div class="info-card-content"><a href="tel:0938335519" style="color:var(--gold-light);text-decoration:none;font-size:18px;font-weight:600;">0938 335 519</a></div>
+      </div>
+    </div>
+    <a class="map-link" href="https://maps.google.com/?q=40-42+Đường+số+9A,+Khu+dân+cư+Trung+Sơn,+Bình+Hưng,+Hồ+Chí+Minh" target="_blank">
+      🗺️ Xem Bản Đồ · View on Google Maps
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <p><span class="name">Cơm Gà Trung Sơn</span> · 中山海南雞飯 · 40-42 Đ. số 9A, Bình Hưng, TP. HCM · ☎ 0938 335 519</p>
+</footer>
+
+</body>
+</html>
